@@ -28,31 +28,28 @@
       statusEl.textContent = "Meminta izin lokasi...";
 
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
+  (pos) => {
+    const lat = pos.coords.latitude;
+    const lng = pos.coords.longitude;
+    const origin = lat + "," + lng;
+    const mapsUrl =
+      "https://www.google.com/maps/dir/?api=1" +
+      "&origin=" + encodeURIComponent(origin) +
+      "&destination=" + encodeURIComponent(tujuan);
 
-          // String concat / template literal untuk origin (awal) dan destination (tujuan)
-          const origin = lat + "," + lng;
-          const mapsUrl =
-            "https://www.google.com/maps/dir/?api=1" +
-            "&origin=" + encodeURIComponent(origin) +
-            "&destination=" + encodeURIComponent(tujuan);
-
-          linkEl.href = mapsUrl;
-          linkEl.style.display = "inline-block";
-          statusEl.textContent = `Lokasi awal terdeteksi (${lat.toFixed(6)}, ${lng.toFixed(6)}).`;
-        },
-        (err) => {
-          statusEl.textContent = `Gagal mengambil lokasi: ${err.message}`;
-        },
-        {
-          enableHighAccuracy: true,
-          timeout: 10000,
-          maximumAge: 0
-        }
-      );
-    });
+    linkEl.href = mapsUrl;
+    linkEl.style.display = "inline-block";
+    statusEl.textContent = `Lokasi awal terdeteksi (${lat.toFixed(6)}, ${lng.toFixed(6)}).`;
+  },
+  (err) => {
+    statusEl.textContent = `Gagal (code ${err.code}): ${err.message}`;
+  },
+  {
+    enableHighAccuracy: false,
+    timeout: 20000,
+    maximumAge: 60000
+  }
+);
   </script>
 </body>
 </html>
