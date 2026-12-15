@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Link Arah Google Maps dari Lokasi Saat Ini</title>
+</head>
+<body>
+  <button id="btnLokasi" type="button">Izinkan Lokasi & Buat Link Maps</button>
+  <p id="status"></p>
+  <a id="linkMaps" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+    Buka Rute di Google Maps
+  </a>
+
+  <script>
+    const btnLokasi = document.getElementById("btnLokasi");
+    const statusEl = document.getElementById("status");
+    const linkEl = document.getElementById("linkMaps");
+
+    // Contoh tujuan (bisa diganti alamat, nama tempat, atau "lat,lng")
+    const tujuan = "Tanjung Pinang, Kepulauan Riau";
+
+    btnLokasi.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Browser tidak mendukung Geolocation.";
+        return;
+      }
+
+      statusEl.textContent = "Meminta izin lokasi...";
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+
+          // String concat / template literal untuk origin (awal) dan destination (tujuan)
+          const origin = lat + "," + lng;
+          const mapsUrl =
+            "https://www.google.com/maps/dir/?api=1" +
+            "&origin=" + encodeURIComponent(origin) +
+            "&destination=" + encodeURIComponent(tujuan);
+
+          linkEl.href = mapsUrl;
+          linkEl.style.display = "inline-block";
+          statusEl.textContent = `Lokasi awal terdeteksi (${lat.toFixed(6)}, ${lng.toFixed(6)}).`;
+        },
+        (err) => {
+          statusEl.textContent = `Gagal mengambil lokasi: ${err.message}`;
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 0
+        }
+      );
+    });
+  </script>
+</body>
+</html>
